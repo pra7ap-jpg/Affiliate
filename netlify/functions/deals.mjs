@@ -1,3 +1,3 @@
-import handler from './_handlers/deals.mjs';
-import { run } from './_adapter.mjs';
-export default (request) => run(handler, request);
+import inner from './_handlers/deals.mjs';
+import { makeHandler } from './_adapter.mjs';
+export const handler = makeHandler(inner);

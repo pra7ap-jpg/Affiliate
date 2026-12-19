@@ -38,7 +38,9 @@ function num(s) {
 }
 
 export default async function handler(req, res) {
-    const asin = String(req.query.asin || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    // ASIN comes from ?asin= or, when a rewrite drops the query, from the path.
+    const fromPath = String(req.path || '').match(/\/deal\/([A-Z0-9]{10})/i);
+    const asin = String(req.query.asin || (fromPath ? fromPath[1] : '')).toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!asin) { res.status(400).send('Missing product id'); return; }
 
     let product = null;

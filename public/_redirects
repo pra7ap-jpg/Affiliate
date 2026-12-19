@@ -1,0 +1,4 @@
+/api/deals  /.netlify/functions/deals  200
+/api/admin-add  /.netlify/functions/admin-add  200
+/api/add-deal  /.netlify/functions/add-deal  200
+/deal/:asin  /.netlify/functions/deal?asin=:asin  200

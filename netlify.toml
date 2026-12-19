@@ -1,8 +1,7 @@
-# FridayDeals on Netlify (prepared 14 Dec 2026, not yet deployed)
-# Mirrors the old vercel.json: same security headers, same /deal/:asin rewrite,
-# /api/* routed to Netlify Functions so the frontend code stays untouched.
+# FridayDeals on Netlify. Security headers, /deal/:asin share pages,
+# /api/* routed to Netlify Functions.
 [build]
-  publish = "."
+  publish = "public"
   functions = "netlify/functions"
 
 [[redirects]]

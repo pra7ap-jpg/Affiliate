@@ -6,16 +6,18 @@ are served as CSV through `/api/deals`.
 
 ## Structure
 
-- `index.html`, `style.css`, `script.js` - the public site
-- `fnsoano.html` - admin page (no secrets in the page; login is checked server-side)
+- `public/` - the public site (`index.html`, `style.css`, `script.js`) plus `_redirects` and `_headers`
+- `public/fnsoano.html` - admin page (no secrets in the page; login is checked server-side)
 - `netlify/functions/` - API handlers (`deals`, `deal`, `admin-add`, retired `add-deal`)
 - `netlify.toml` - redirects and security headers
 - Share pages live at `/deal/<ASIN>` with Open Graph tags
 
 ## Deploy
 
-Netlify builds from this repository (publish directory `.`, functions in
-`netlify/functions`, no build command). Pushing to `main` deploys.
+Netlify publish directory is `public`, functions are in `netlify/functions`,
+no build command. Deploys run through the Netlify API digest flow (a plain
+zip deploy does not register functions); Git-linked builds work from the
+same layout once the Netlify GitHub app can access this repository.
 
 ## Environment variables (set in the Netlify dashboard, never in code)
 

@@ -1,0 +1,42 @@
+# FridayDeals on Netlify (prepared 14 Dec 2026, not yet deployed)
+# Mirrors the old vercel.json: same security headers, same /deal/:asin rewrite,
+# /api/* routed to Netlify Functions so the frontend code stays untouched.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/deals"
+  to = "/.netlify/functions/deals"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin-add"
+  to = "/.netlify/functions/admin-add"
+  status = 200
+
+[[redirects]]
+  from = "/api/add-deal"
+  to = "/.netlify/functions/add-deal"
+  status = 200
+
+[[redirects]]
+  from = "/deal/:asin"
+  to = "/.netlify/functions/deal?asin=:asin"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-DNS-Prefetch-Control = "off"
+
+[[headers]]
+  for = "/fnsoano.html"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
